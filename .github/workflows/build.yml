@@ -19,6 +19,8 @@ jobs:
           echo "$GITHUB_WORKSPACE/gradle-8.11.1/bin" >> "$GITHUB_PATH"
       - name: Install Android SDK
         uses: android-actions/setup-android@v3
+        with:
+          packages: ""
       - name: Install SDK packages
         run: sdkmanager "platforms;android-36" "build-tools;36.0.0"
       - name: Build APK
