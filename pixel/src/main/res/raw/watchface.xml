@@ -5,7 +5,7 @@
   <Scene backgroundColor="#ff101b45">
     <PartImage x="0" y="0" width="450" height="450" name="Background" alpha="255">
       <Variant mode="AMBIENT" target="alpha" value="0"/>
-      <Image resource="pixel_quest_background"/>
+      <Image resource="pixel_quest_zelda"/>
     </PartImage>
     <DigitalClock x="30" y="150" width="390" height="105" alpha="255">
       <Variant mode="AMBIENT" target="alpha" value="255"/>
