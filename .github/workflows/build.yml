@@ -17,6 +17,12 @@ jobs:
           wget -q https://services.gradle.org/distributions/gradle-8.11.1-bin.zip
           unzip -q gradle-8.11.1-bin.zip
           echo "$GITHUB_WORKSPACE/gradle-8.11.1/bin" >> "$GITHUB_PATH"
+      - name: Validate Watch Face Format XML with Google's validator
+        run: |
+          git clone --depth 1 https://github.com/google/watchface.git /tmp/google-watchface
+          cd /tmp/google-watchface/third_party/wff
+          ./gradlew :specification:validator:executable-jar
+          java -jar specification/validator/build/libs/wff-validator.jar 4 "$GITHUB_WORKSPACE/pixel/src/main/res/raw/watchface.xml"
       - name: Install Android SDK
         uses: android-actions/setup-android@v3
         with:
