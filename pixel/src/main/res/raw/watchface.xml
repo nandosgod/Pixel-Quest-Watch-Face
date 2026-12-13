@@ -1,29 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <WatchFace width="450" height="450" clipShape="CIRCLE">
   <Metadata key="CLOCK_TYPE" value="DIGITAL"/>
-  <Metadata key="PREVIEW_TIME" value="10:08:32"/>
   <Scene backgroundColor="#ff101b45">
     <PartImage x="0" y="0" width="450" height="450" name="Background" alpha="255">
       <Variant mode="AMBIENT" target="alpha" value="0"/>
       <Image resource="pixel_quest_zelda"/>
     </PartImage>
-    <DigitalClock x="30" y="150" width="390" height="105" alpha="255">
-      <Variant mode="AMBIENT" target="alpha" value="255"/>
-      <TimeText x="0" y="0" width="390" height="105" format="hh:mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" alpha="255">
-        <Font family="SYNC_TO_DEVICE" size="96" weight="BOLD" color="#ffffffff"/>
+    <DigitalClock x="100" y="98" width="250" height="82" alpha="255">
+      <TimeText x="0" y="0" width="250" height="82" format="hh:mm" hourFormat="SYNC_TO_DEVICE" align="CENTER" alpha="255">
+        <Font family="SYNC_TO_DEVICE" size="76" weight="BOLD" color="#ffffffff"/>
       </TimeText>
     </DigitalClock>
-    <PartText x="115" y="270" width="220" height="54" name="Temperature">
+    <PartText x="165" y="190" width="130" height="38" name="Temperature">
       <Text align="CENTER">
-        <Font family="SYNC_TO_DEVICE" size="38" weight="BOLD" color="#ffffffff">
+        <Font family="SYNC_TO_DEVICE" size="28" weight="BOLD" color="#ffffffff">
           <Template><![CDATA[%d°]]><Parameter expression="[WEATHER.TEMPERATURE]"/></Template>
-        </Font>
-      </Text>
-    </PartText>
-    <PartText x="95" y="322" width="260" height="34" name="Weather">
-      <Text align="CENTER">
-        <Font family="SYNC_TO_DEVICE" size="20" color="#ffffd66d">
-          <Template><![CDATA[%s]]><Parameter expression="[WEATHER.CONDITION_NAME]"/></Template>
         </Font>
       </Text>
     </PartText>
