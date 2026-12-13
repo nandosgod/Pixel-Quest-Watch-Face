@@ -11,12 +11,35 @@
         <Font family="SYNC_TO_DEVICE" size="76" weight="BOLD" color="#ffffffff"/>
       </TimeText>
     </DigitalClock>
-    <PartText x="165" y="190" width="130" height="38" name="Temperature">
-      <Text align="CENTER">
-        <Font family="SYNC_TO_DEVICE" size="28" weight="BOLD" color="#ffffffff">
-          <Template><![CDATA[%d°]]><Parameter expression="[WEATHER.TEMPERATURE]"/></Template>
-        </Font>
-      </Text>
-    </PartText>
+    <Condition>
+      <Expressions>
+        <Expression name="weather_available">[WEATHER.IS_AVAILABLE]</Expression>
+      </Expressions>
+      <Compare expression="weather_available">
+        <PartText x="165" y="190" width="130" height="38" name="Temperature">
+          <Text align="CENTER">
+            <Font family="SYNC_TO_DEVICE" size="28" weight="BOLD" color="#ffffffff">
+              <Template><![CDATA[%d°]]><Parameter expression="[WEATHER.TEMPERATURE]"/></Template>
+            </Font>
+          </Text>
+        </PartText>
+        <PartText x="105" y="226" width="240" height="30" name="WeatherCondition">
+          <Text align="CENTER">
+            <Font family="SYNC_TO_DEVICE" size="18" color="#ffffd66d">
+              <Template><![CDATA[%s]]><Parameter expression="[WEATHER.CONDITION_NAME]"/></Template>
+            </Font>
+          </Text>
+        </PartText>
+      </Compare>
+      <Default>
+        <PartText x="125" y="205" width="200" height="30" name="WeatherUnavailable">
+          <Text align="CENTER">
+            <Font family="SYNC_TO_DEVICE" size="18" color="#ffffd66d">
+              <Template><![CDATA[Weather unavailable]]></Template>
+            </Font>
+          </Text>
+        </PartText>
+      </Default>
+    </Condition>
   </Scene>
 </WatchFace>
