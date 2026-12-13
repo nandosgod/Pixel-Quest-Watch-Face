@@ -23,11 +23,20 @@ jobs:
           packages: ""
       - name: Install SDK packages
         run: sdkmanager "platforms;android-36" "build-tools;36.0.0"
-      - name: Build APK
-        run: gradle :pixel:assembleDebug --stacktrace
+      - name: Build resource-only release APK
+        run: gradle :pixel:assembleRelease --stacktrace
+      - name: Verify APK contains no executable code
+        run: |
+          APK=pixel/build/outputs/apk/release/pixel-release.apk
+          test -f "$APK"
+          if unzip -l "$APK" | grep -E 'classes[0-9]*\\.dex'; then
+            echo "ERROR: WFF APK must not contain dex code"
+            exit 1
+          fi
+          unzip -l "$APK"
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: pixel-quest-debug-apk
-          path: pixel/build/outputs/apk/debug/*.apk
+          name: pixel-quest-release-apk
+          path: pixel/build/outputs/apk/release/*.apk
           if-no-files-found: error
