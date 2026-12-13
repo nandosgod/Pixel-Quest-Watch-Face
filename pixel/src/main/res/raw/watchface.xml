@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WatchFace width="450" height="450">
+  <Scene>
+    <PartImage x="0" y="0" width="450" height="450"><Image resource="@drawable/pixel_quest_background" /></PartImage>
+    <PartText x="112" y="151" width="226" height="68"><Text align="CENTER" valign="CENTER"><Font family="SANS_SERIF" size="57" weight="BOLD" color="#FFFFFF"><Template>%s:%s<Parameter expression="[TIME.HOUR_0_1]" /><Parameter expression="[TIME.MINUTE_0_1]" /></Template></Font></Text></PartText>
+    <PartText x="140" y="112" width="170" height="28"><Text align="CENTER" valign="CENTER"><Font family="SANS_SERIF" size="17" weight="BOLD" color="#FFFFFF"><Template>%s %s %s<Parameter expression="[DATE.DAY_OF_WEEK_S]" /><Parameter expression="[DATE.DAY]" /><Parameter expression="[DATE.MONTH_S]" /></Template></Font></Text></PartText>
+    <ComplicationSlot slotId="0" supportedTypes="SHORT_TEXT EMPTY" x="88" y="322" width="84" height="75"><BoundingRectangle x="0" y="0" width="84" height="75" /><Complication type="SHORT_TEXT"><PartText x="0" y="0" width="84" height="75"><Text align="CENTER" valign="CENTER"><Font family="SANS_SERIF" size="20" weight="BOLD" color="#FFFFFF"><Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template></Font></Text></PartText></Complication></ComplicationSlot>
+    <ComplicationSlot slotId="1" supportedTypes="SHORT_TEXT EMPTY" x="181" y="322" width="86" height="75"><BoundingRectangle x="0" y="0" width="86" height="75" /><Complication type="SHORT_TEXT"><PartText x="0" y="0" width="86" height="75"><Text align="CENTER" valign="CENTER"><Font family="SANS_SERIF" size="20" weight="BOLD" color="#FFFFFF"><Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template></Font></Text></PartText></Complication></ComplicationSlot>
+    <ComplicationSlot slotId="2" supportedTypes="SHORT_TEXT EMPTY" x="276" y="322" width="86" height="75"><BoundingRectangle x="0" y="0" width="86" height="75" /><Complication type="SHORT_TEXT"><PartText x="0" y="0" width="86" height="75"><Text align="CENTER" valign="CENTER"><Font family="SANS_SERIF" size="20" weight="BOLD" color="#FFFFFF"><Template>%s<Parameter expression="[COMPLICATION.TEXT]" /></Template></Font></Text></PartText></Complication></ComplicationSlot>
+  </Scene>
+</WatchFace>
